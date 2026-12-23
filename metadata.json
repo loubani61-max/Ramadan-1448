@@ -1,0 +1,6 @@
+{
+  "name": "Ramadancom 1448",
+  "description": "Calendrier hégirien 1448, horaires des 5 prières et heures de jeûne du Ramadan 2027 pour la Belgique et la France.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

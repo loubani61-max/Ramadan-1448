@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0B0908;
+  --color-surface: #141210;
+  --color-surface-elevated: #1A1613;
+  --color-terracotta: #E6855A;
+  --color-terracotta-soft: #F3A982;
+  --color-terracotta-deep: #CC6840;
+  --color-ivory: #F5F0EB;
+  --color-taupe: #A39A93;
+  --color-muted: #706861;
+}
+
+@layer base {
+  html {
+    background-color: #0B0908;
+    color: #F5F0EB;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0B0908;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Signature terracotta editorial halo styles */
+.terra-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(23, 20, 18, 0.92) 0%, rgba(17, 15, 13, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.terra-card:hover {
+  border-color: rgba(230, 133, 90, 0.32);
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    0 0 24px -6px rgba(230, 133, 90, 0.16);
+}
+
+.terra-card-active,
+.terra-card:focus-visible {
+  outline: none;
+  border-color: rgba(230, 133, 90, 0.58) !important;
+  background:
+    radial-gradient(140% 100% at 50% 0%, rgba(230, 133, 90, 0.11) 0%, rgba(23, 19, 16, 0.95) 60%),
+    #14110F;
+  box-shadow:
+    0 0 0 1px rgba(230, 133, 90, 0.22),
+    0 0 28px -4px rgba(230, 133, 90, 0.32),
+    0 18px 40px -18px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(243, 169, 130, 0.16) !important;
+}
+
+.terra-card:active {
+  border-color: rgba(230, 133, 90, 0.62);
+  box-shadow:
+    0 0 0 1px rgba(230, 133, 90, 0.24),
+    0 0 30px -2px rgba(230, 133, 90, 0.35),
+    inset 0 1px 0 rgba(243, 169, 130, 0.18);
+}
+
+/* Floating interactive buttons with soft terracotta halo */
+.terra-btn {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(22, 19, 17, 0.9);
+  color: #F5F0EB;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.terra-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 133, 90, 0.45);
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.72),
+    0 0 22px -4px rgba(230, 133, 90, 0.28);
+}
+
+.terra-btn:active,
+.terra-btn-active {
+  transform: translateY(-1px) scale(0.985);
+  border-color: rgba(230, 133, 90, 0.68) !important;
+  box-shadow:
+    0 0 0 1px rgba(230, 133, 90, 0.26),
+    0 0 26px -2px rgba(230, 133, 90, 0.42),
+    0 10px 24px -10px rgba(0, 0, 0, 0.78) !important;
+}
+
+.terra-btn:focus-visible {
+  outline: none;
+  border-color: rgba(230, 133, 90, 0.7);
+  box-shadow:
+    0 0 0 2px rgba(230, 133, 90, 0.3),
+    0 0 26px -2px rgba(230, 133, 90, 0.38);
+}
+
+.terra-btn-primary {
+  background: linear-gradient(135deg, #F4AE86 0%, #E07D52 100%);
+  color: #18100B;
+  border: 1px solid rgba(255, 224, 204, 0.4);
+  box-shadow:
+    0 10px 26px -8px rgba(224, 125, 82, 0.55),
+    0 0 20px -4px rgba(230, 133, 90, 0.28);
+  transition:
+    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.terra-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 16px 34px -10px rgba(224, 125, 82, 0.65),
+    0 0 32px -2px rgba(230, 133, 90, 0.45);
+}
+
+.terra-btn-primary:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow:
+    0 0 0 2px rgba(244, 174, 134, 0.4),
+    0 0 34px rgba(230, 133, 90, 0.5);
+}
+
+/* Warm glowing peach icon tile from Screenshot 4 */
+.terra-icon-tile {
+  background: linear-gradient(135deg, #F6BA98 0%, #DE794D 100%);
+  color: #1C120D;
+  box-shadow:
+    0 0 20px -4px rgba(230, 133, 90, 0.52),
+    inset 0 1px 0 rgba(255, 236, 224, 0.45);
+}
+
+.terra-icon-tile-muted {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #E6855A;
+}
+
+/* Ambient radial glow backdrop */
+.ambient-hero-glow {
+  background:
+    radial-gradient(ellipse 68% 48% at 50% -6%, rgba(196, 102, 58, 0.22) 0%, rgba(120, 56, 30, 0.08) 42%, transparent 74%),
+    radial-gradient(ellipse 52% 40% at 86% 24%, rgba(180, 92, 52, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 38% at 14% 38%, rgba(164, 82, 46, 0.08) 0%, transparent 72%);
+}
+
+/* Safe area bottom padding for mobile browsers */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Editorial serif heading utility */
+.font-editorial {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0908;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 133, 90, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 133, 90, 0.42);
+}
+
+/* Subtle golden crescent logo hover animation */
+@keyframes logo-hover-float {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-6px) rotate(-4deg) scale(1.07);
+  }
+  60% {
+    transform: translateY(-3px) rotate(4deg) scale(1.08);
+  }
+  100% {
+    transform: translateY(-6px) rotate(-1.5deg) scale(1.07);
+  }
+}
+
+.brand-logo-motion {
+  transform-origin: 50% 60%;
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.brand-logo-wrapper:hover .brand-logo-motion,
+.group:hover .brand-logo-motion {
+  animation: logo-hover-float 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  filter: drop-shadow(0 12px 26px rgba(230, 133, 90, 0.48))
+    drop-shadow(0 0 18px rgba(243, 198, 102, 0.32));
+}
+
+.brand-logo-glow {
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-logo-wrapper:hover .brand-logo-glow,
+.group:hover .brand-logo-glow {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .terra-btn,
+  .terra-btn-primary,
+  .terra-card,
+  .brand-logo-motion,
+  .brand-logo-glow {
+    transition: none;
+    animation: none !important;
+  }
+}
