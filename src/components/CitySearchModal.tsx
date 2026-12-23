@@ -28,13 +28,24 @@ export function CitySearchModal({
   const [countryFilter, setCountryFilter] = useState<CountryFilter>(selectedCity.country);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  const selectedCountryRef = useRef(selectedCity.country);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    selectedCountryRef.current = selectedCity.country;
+  }, [selectedCity.country]);
 
   useEffect(() => {
     if (!open) return;
-    setCountryFilter(selectedCity.country);
+    setCountryFilter(selectedCountryRef.current);
     const timer = window.setTimeout(() => inputRef.current?.focus(), 80);
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     window.addEventListener('keydown', handleKey);
     document.body.style.overflow = 'hidden';
@@ -43,7 +54,7 @@ export function CitySearchModal({
       window.removeEventListener('keydown', handleKey);
       document.body.style.overflow = '';
     };
-  }, [open, onClose, selectedCity.country]);
+  }, [open]);
 
   const counts = useMemo(() => {
     const be = CITIES.filter((c) => c.country === 'BE').length;
@@ -130,7 +141,10 @@ export function CitySearchModal({
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setCountryFilter(tab.id)}
+                  onClick={() => {
+                    setCountryFilter(tab.id);
+                    listRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   className={`terra-btn flex min-h-[44px] flex-col items-center justify-center rounded-xl px-2 py-2 text-center sm:flex-row sm:gap-2 sm:px-4 ${
                     active ? 'terra-btn-active bg-[#1E1713] text-[#F5F0EB]' : 'text-[#A39A93]'
                   }`}
@@ -177,7 +191,7 @@ export function CitySearchModal({
         </div>
 
         {/* City list */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 pb-safe sm:px-7">
+        <div ref={listRef} className="flex-1 overflow-y-auto px-5 py-4 pb-safe sm:px-7">
           {filteredCities.length === 0 ? (
             <div className="py-12 text-center">
               <p className="font-editorial text-xl text-[#F5F0EB]">Aucune ville trouvée</p>
