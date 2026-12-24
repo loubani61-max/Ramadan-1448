@@ -20,6 +20,7 @@ import {
 import { BrandLogo } from '@/src/components/BrandLogo';
 import { CitySearchModal } from '@/src/components/CitySearchModal';
 import { HijriCalendarSection } from '@/src/components/HijriCalendarSection';
+import { LiveDateTimeCard } from '@/src/components/LiveDateTimeCard';
 import { RamadanScheduleSection } from '@/src/components/RamadanScheduleSection';
 import { RisingParticles } from '@/src/components/RisingParticles';
 import { SettingsModal } from '@/src/components/SettingsModal';
@@ -30,7 +31,6 @@ import {
   computeDailySchedule,
   FIVE_PRAYERS_META,
   formatCountdown,
-  formatGregorianLongFr,
   getIsoDateInTimeZone,
   getNextPrayer,
   getRamadan1448StartIso,
@@ -371,15 +371,13 @@ export default function App() {
               Votre calendrier du <em className="italic text-[#E6855A]">Ramadan 1448</em>
             </h1>
 
-            {/* Clean unboxed Hijri & city metadata line */}
-            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm text-[#A39A93] sm:text-base">
-              <span className="font-medium text-[#F5F0EB]">{todaySchedule.hijri.formattedFr} H</span>
-              <span aria-hidden="true">·</span>
-              <span>{formatGregorianLongFr(todayIso)}</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-[#E6855A]">
+            {/* Clean concise subtitle */}
+            <p className="mt-4 max-w-2xl text-sm text-[#A39A93] sm:text-base">
+              Horaires des cinq prières, heures de jeûne et calendrier hégirien pour{' '}
+              <span className="font-medium text-[#F5F0EB]">
                 {selectedCity.name}, {selectedCity.countryName}
               </span>
+              .
             </p>
 
             {/* Primary Floating Action Buttons */}
@@ -445,8 +443,16 @@ export default function App() {
             </div>
           </div>
 
+          {/* Live Hijri / Gregorian Date & Current Time Card */}
+          <LiveDateTimeCard
+            now={now}
+            city={selectedCity}
+            hijri={todaySchedule.hijri}
+            gregorianIso={todayIso}
+          />
+
           {/* 3-Card Editorial Flow (exact visual homage to Screenshot 2) */}
-          <div className="mt-12 grid grid-cols-1 items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-3">
+          <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-3">
             {/* Card 1: Début du jeûne */}
             <button
               type="button"
